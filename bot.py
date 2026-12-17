@@ -96,20 +96,20 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "• Бесплатно при заказе от 3000 ₽.\n"
             "• Работаем ежедневно с 09:00 до 21:00.\n"
             "• Срочная доставка за 2 часа — +500 ₽.\n"
-            "Адрес магазина: ул. Цветочная, д. 10."
+            "Адрес магазина: ул. Академика Киренского, д. 10ст1."
         )
 
     elif "Погода для доставки" in text:
         # Внешний API через requests (стр. 12–13 методички)
         try:
-            url = "https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173&current_weather=true"
+            url = "https://api.open-meteo.com/v1/forecast?latitude=56.0184&longitude=92.8672&current_weather=true"
             response = requests.get(url, timeout=5)
             data = response.json()
             temp = data["current_weather"]["temperature"]
             wind = data["current_weather"]["windspeed"]
             advice = "Цветы лучше упаковать в защитную плёнку." if temp < 5 else "Погода благоприятна для доставки цветов."
             await update.message.reply_text(
-                f"🌤 Погода для доставки (Москва):\n"
+                f"🌤 Погода для доставки (Красноярск):\n"
                 f"Температура: {temp}°C\n"
                 f"Ветер: {wind} км/ч\n"
                 f"💡 Совет: {advice}"
@@ -130,9 +130,9 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif "Контакт" in text:
         await update.message.reply_text(
             "📞 Контакт:\n"
-            "Телефон: +7 (900) 123-45-67\n"
-            "E-mail: flowers@example.com\n"
-            "Telegram: @flower_shop_bot"
+            "Телефон: +7 (983) 150-18-31\n"
+            "E-mail: iamclownless@gmail.com\n"
+            "Telegram: @iamclownless"
         )
 
     elif "Помощь" in text:
